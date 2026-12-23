@@ -2,7 +2,8 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
 export default defineConfig({
-  base: '/topo-slicer/',
+  // Served at www.joshmleslie.com/apps/topo-slicer/; the Pages site behind it is only the origin.
+  base: '/apps/topo-slicer/',
   plugins: [react()],
   server: {
     proxy: {
