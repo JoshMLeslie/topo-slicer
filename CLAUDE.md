@@ -77,7 +77,7 @@ No test framework configured. Candidates for coverage:
 
 ## Deployment
 
-GitHub Pages via GitHub Actions on push to `main`. Base path: `/topo-slicer/`
+GitHub Pages via GitHub Actions on push to `main`. Served at `www.joshmleslie.com/apps/topo-slicer/` by a Cloudflare Worker (`cloudflare-config/apps-joshmleslie`), so the base path is `/apps/topo-slicer/`; the github.io copy is only its origin
 
 ## Notes
 

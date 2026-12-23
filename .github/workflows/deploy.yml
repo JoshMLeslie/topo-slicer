@@ -3,6 +3,8 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  # Builds every PR as a check; only main deploys.
+  pull_request:
 
 permissions:
   contents: read
@@ -10,7 +12,8 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages
+  # Per branch, so a PR build never cancels a deploy from main.
+  group: pages-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -33,6 +36,7 @@ jobs:
 
   deploy:
     needs: build
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
